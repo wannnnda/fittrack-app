@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Deep dark fitness theme === */
+    --background: 220 20% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 18% 9%;
+    --card-foreground: 210 20% 95%;
+
+    --surface: 220 16% 12%;
+    --surface-elevated: 220 14% 16%;
+
+    --popover: 220 18% 9%;
+    --popover-foreground: 210 20% 95%;
+
+    /* Neon green as primary — energy, life, progress */
+    --primary: 142 76% 50%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 14% 20%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 215 12% 55%;
+
+    --accent: 195 80% 50%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 142 76% 50%;
+
+    --radius: 0.75rem;
+
+    /* Neon palette */
+    --neon-green: 142 76% 50%;
+    --neon-cyan: 195 80% 50%;
+    --neon-purple: 270 70% 62%;
+    --neon-orange: 30 95% 58%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 45%), hsl(195 80% 45%));
+    --gradient-card: linear-gradient(145deg, hsl(220 18% 11%), hsl(220 16% 9%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 20% 8%), hsl(220 20% 5%));
+    --gradient-green-glow: linear-gradient(135deg, hsl(142 76% 50% / 0.15), hsl(195 80% 50% / 0.08));
+
+    /* Shadows */
+    --shadow-glow-green: 0 0 20px hsl(142 76% 50% / 0.35), 0 4px 24px hsl(142 76% 50% / 0.2);
+    --shadow-glow-cyan: 0 0 20px hsl(195 80% 50% / 0.35), 0 4px 24px hsl(195 80% 50% / 0.2);
+    --shadow-glow-purple: 0 0 20px hsl(270 70% 62% / 0.35), 0 4px 24px hsl(270 70% 62% / 0.2);
+    --shadow-card-elevated: 0 8px 32px hsl(220 20% 3% / 0.6), 0 2px 8px hsl(220 20% 3% / 0.4);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 2px; }
+
+  /* Mobile touch improvements */
+  * { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-glass {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    backdrop-filter: blur(12px);
+  }
+
+  .card-glow-green {
+    border-color: hsl(var(--neon-green) / 0.3);
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .card-glow-cyan {
+    border-color: hsl(var(--neon-cyan) / 0.3);
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  .card-glow-purple {
+    border-color: hsl(var(--neon-purple) / 0.3);
+    box-shadow: var(--shadow-glow-purple);
+  }
+
+  .bg-gradient-green-subtle {
+    background: var(--gradient-green-glow);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  /* Progress bar animations */
+  .progress-bar {
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Ring progress */
+  .ring-progress {
+    transform: rotate(-90deg);
+    transform-origin: center;
+  }
+}
